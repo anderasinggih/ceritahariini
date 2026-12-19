@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Sedang Diperbarui | Cerita Hari Ini</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #fdf5f6;
+            --card: #ffffff;
+            --brand: #851b2b;
+            --brand-dark: #691421;
+            --brand-soft: #fae6ea;
+            --ink: #18181b;
+            --muted: #52525b;
+            --line: #f3dde1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            min-height: 100svh;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 440px;
+            background-color: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: 0 18px 44px -20px rgba(133, 27, 43, 0.16);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--brand);
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .bow {
+            width: 34px;
+            height: 24px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 24px;
+            padding: 6px 14px;
+            border-radius: 9999px;
+            background-color: var(--brand-soft);
+            color: var(--brand);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: var(--brand);
+            animation: softBlink 1.8s ease-in-out infinite;
+        }
+
+        h1 {
+            margin: 18px 0 0;
+            font-size: 22px;
+            line-height: 1.3;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        p {
+            margin: 12px 0 0;
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--muted);
+        }
+
+        .actions {
+            margin-top: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 0;
+            background-color: var(--brand);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 160ms ease, transform 120ms ease;
+        }
+
+        .btn:hover {
+            background-color: var(--brand-dark);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .hint {
+            margin-top: 18px;
+            font-size: 12px;
+            color: #71717a;
+        }
+
+        @keyframes softBlink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.35;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pulse {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="brand">
+            <svg class="bow" width="32" height="32" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+                <rect width="512" height="512" rx="112" fill="#851B2B"/>
+                <path d="M256 232 C214 140 120 118 96 178 C74 232 148 286 242 254 C194 274 148 232 146 196 C144 166 190 176 238 232 Z" fill="#FFFFFF"/>
+                <path d="M256 232 C298 140 392 118 416 178 C438 232 364 286 270 254 C318 274 364 232 366 196 C368 166 322 176 274 232 Z" fill="#FFFFFF"/>
+                <path d="M236 254 L132 414 L178 402 L202 426 L262 270 Z" fill="#FFFFFF"/>
+                <path d="M276 254 L380 414 L334 402 L310 426 L250 270 Z" fill="#FFFFFF"/>
+                <circle cx="256" cy="244" r="34" fill="#FFFFFF"/>
+                <circle cx="256" cy="244" r="14" fill="#851B2B"/>
+            </svg>
+            <span>Cerita Hari Ini</span>
+        </div>
+
+        <div class="badge">
+            <span class="pulse" aria-hidden="true"></span>
+            <span>Pembaruan sedang berlangsung</span>
+        </div>
+
+        <h1>Sebentar ya, situs sedang kami rapikan.</h1>
+        <p>
+            Cerita Hari Ini sedang berhenti sementara untuk pembaruan singkat. Silakan muat ulang halaman ini beberapa menit lagi.
+        </p>
+
+        <div class="actions">
+            <button type="button" class="btn" onclick="window.location.reload()">Muat Ulang Halaman</button>
+        </div>
+
+        <div class="hint">
+            Data undangan dan daftar tamu tetap aman.
+        </div>
+    </main>
+</body>
+</html>

@@ -2,26 +2,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const rootDir = process.cwd();
-const scanDirs = [
-    'app',
-    'database/migrations',
-    'database/seeders',
-    'routes',
-    'resources/views',
-    'resources/js',
-    'resources/css',
+const scanTargets = [
+    'src',
     'tests',
     'scripts',
+    'server.js',
+    'next.config.ts',
+    'drizzle.config.ts',
+    'public/sw.js',
 ];
 
 const violations = [];
 
-function walk(dir) {
-    if (!fs.existsSync(dir)) {
+function walk(target) {
+    if (!fs.existsSync(target)) {
         return;
     }
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-        const fullPath = path.join(dir, entry.name);
+    const stat = fs.statSync(target);
+    if (stat.isFile()) {
+        checkFile(target);
+        return;
+    }
+    for (const entry of fs.readdirSync(target, { withFileTypes: true })) {
+        const fullPath = path.join(target, entry.name);
         if (entry.isDirectory()) {
             walk(fullPath);
             continue;
@@ -33,42 +36,33 @@ function walk(dir) {
 function checkFile(filePath) {
     const ext = path.extname(filePath);
     const rel = path.relative(rootDir, filePath);
-    const allowedExt = ['.php', '.js', '.mjs', '.css'];
-    if (!allowedExt.includes(ext)) {
+    const allowedExt = ['.ts', '.tsx', '.js', '.mjs', '.css'];
+    if (!allowedExt.includes(ext) || rel === 'scripts/check-rules.mjs') {
         return;
     }
 
     const content = fs.readFileSync(filePath, 'utf8');
-    const isBlade = filePath.endsWith('.blade.php');
-    const isCheckerSelf = rel === 'scripts/check-rules.mjs';
-
-    if (isCheckerSelf) {
-        return;
-    }
-
     const lines = content.split('\n');
+
     lines.forEach((line, idx) => {
         const lineNo = idx + 1;
         const trimmed = line.trim();
 
-        if (isBlade) {
-            if (/\{\{--/.test(line) || /<!--/.test(line)) {
-                violations.push(`${rel}:${lineNo} -> Forbidden Blade/HTML comment`);
+        if (ext === '.tsx') {
+            if (/\{\s*\/\*/.test(line) || /<!--/.test(line)) {
+                violations.push(`${rel}:${lineNo} -> Forbidden JSX/HTML comment`);
             }
-            if (/\s:?style\s*=/.test(line)) {
+            if (/\sstyle\s*=\s*[\{"']/.test(line)) {
                 violations.push(`${rel}:${lineNo} -> Forbidden inline style attribute`);
             }
-            return;
         }
 
-        if (ext === '.php' || ext === '.js' || ext === '.mjs') {
+        if (ext === '.ts' || ext === '.tsx' || ext === '.js' || ext === '.mjs') {
             if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('* ') || trimmed === '*/') {
                 violations.push(`${rel}:${lineNo} -> Forbidden comment`);
             }
-            if (ext === '.php' && trimmed.startsWith('#') && !trimmed.startsWith('#[')) {
-                violations.push(`${rel}:${lineNo} -> Forbidden hash comment`);
-            }
-            if (/(?<!:)\/\//.test(line.replace(/(['"`])(?:\\.|(?!\1).)*\1/g, ''))) {
+            const stripped = line.replace(/(['"`])(?:\\.|(?!\1).)*\1/g, '');
+            if (/(?<!:)\/\//.test(stripped)) {
                 violations.push(`${rel}:${lineNo} -> Forbidden inline slash comment`);
             }
         }
@@ -82,8 +76,8 @@ function checkFile(filePath) {
     });
 }
 
-for (const dir of scanDirs) {
-    walk(path.join(rootDir, dir));
+for (const target of scanTargets) {
+    walk(path.join(rootDir, target));
 }
 
 if (violations.length > 0) {
